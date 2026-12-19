@@ -1,0 +1,53 @@
+{
+  "order_id": "ord_200161f30a5b",
+  "customer_name": "Проверка · успех",
+  "status": "COMPLETED",
+  "reason": null,
+  "total_rub": 12900,
+  "created_at": "2026-12-19T20:09:03.068Z",
+  "updated_at": "2026-12-19T20:09:03.716Z",
+  "items": [
+    {
+      "product_id": "keyboard",
+      "quantity": 1
+    },
+    {
+      "product_id": "mouse",
+      "quantity": 2
+    }
+  ],
+  "address": {
+    "city": "Москва",
+    "street": "Невский проспект, 28"
+  },
+  "steps": [
+    {
+      "step": "inventory.reserve",
+      "kind": "forward",
+      "status": "ok",
+      "detail": "Резерв res_29f7631add59 на 12 900 ₽ · позиций: 2",
+      "created_at": "2026-12-19T20:09:03.300Z"
+    },
+    {
+      "step": "payment.authorize",
+      "kind": "forward",
+      "status": "ok",
+      "detail": "Платёж pay_83b65c7fdd05 авторизован на 12 900 ₽",
+      "created_at": "2026-12-19T20:09:03.462Z"
+    },
+    {
+      "step": "shipping.create",
+      "kind": "forward",
+      "status": "ok",
+      "detail": "Доставка shp_3d8f6934b9bb создана · Москва, Невский проспект, 28",
+      "created_at": "2026-12-19T20:09:03.636Z"
+    },
+    {
+      "step": "saga.result",
+      "kind": "result",
+      "status": "completed",
+      "detail": "Все шаги выполнены: товар зарезервирован, платёж авторизован, доставка создана",
+      "created_at": "2026-12-19T20:09:03.794Z"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+SagaShop live check: http://127.0.0.1:8001
+health: {'status': 'ok', 'service': 'orders'}
+UI, Swagger UI and OpenAPI are available
+stock before: {'keyboard': 12, 'mouse': 20, 'monitor': 5, 'laptop': 3, 'headset': 15}
+1. success: ord_200161f30a5b COMPLETED total=12900 steps=inventory.reserve[ok] -> payment.authorize[ok] -> shipping.create[ok] -> saga.result[completed]
+2. payment declined: ord_4073375763df REJECTED reason=payment_declined steps=inventory.reserve[ok] -> payment.authorize[failed] -> inventory.release[ok] -> saga.result[rejected]
+3. shipping rejected: ord_a536aa348f1e CANCELLED reason=unsupported_destination steps=inventory.reserve[ok] -> payment.authorize[ok] -> shipping.create[failed] -> payment.refund[ok] -> inventory.release[ok] -> saga.result[cancelled]
+4. insufficient stock: ord_69a1aff35078 REJECTED reason=insufficient_stock steps=inventory.reserve[failed] -> saga.result[rejected]
+5. validation 422, unknown order 404, unknown product rejected
+OK: все сценарии SagaShop прошли

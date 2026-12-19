@@ -1,0 +1,83 @@
+x-app: &app
+  build:
+    context: .
+  image: prog5-saga:local
+  restart: unless-stopped
+
+services:
+  inventory:
+    <<: *app
+    command: ["/app/.venv/bin/uvicorn", "saga_shop.inventory.app:app", "--host", "0.0.0.0", "--port", "8002"]
+    environment:
+      INVENTORY_DB_PATH: /data/inventory.db
+    volumes:
+      - inventory-data:/data
+    healthcheck:
+      test: ["CMD", "/app/.venv/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health', timeout=2).read()"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+      start_period: 2s
+
+  payments:
+    <<: *app
+    command: ["/app/.venv/bin/uvicorn", "saga_shop.payments.app:app", "--host", "0.0.0.0", "--port", "8003"]
+    environment:
+      PAYMENTS_DB_PATH: /data/payments.db
+      PAYMENT_LIMIT_RUB: "50000"
+    volumes:
+      - payments-data:/data
+    healthcheck:
+      test: ["CMD", "/app/.venv/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8003/health', timeout=2).read()"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+      start_period: 2s
+
+  shipping:
+    <<: *app
+    command: ["/app/.venv/bin/uvicorn", "saga_shop.shipping.app:app", "--host", "0.0.0.0", "--port", "8004"]
+    environment:
+      SHIPPING_DB_PATH: /data/shipping.db
+      SHIPPING_UNSUPPORTED_CITIES: "Магадан,Норильск,Якутск"
+    volumes:
+      - shipping-data:/data
+    healthcheck:
+      test: ["CMD", "/app/.venv/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8004/health', timeout=2).read()"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+      start_period: 2s
+
+  orders:
+    <<: *app
+    command: ["/app/.venv/bin/uvicorn", "saga_shop.orders.app:app", "--host", "0.0.0.0", "--port", "8001"]
+    environment:
+      ORDERS_DB_PATH: /data/orders.db
+      INVENTORY_URL: http://inventory:8002
+      PAYMENTS_URL: http://payments:8003
+      SHIPPING_URL: http://shipping:8004
+      ORCHESTRATOR_TIMEOUT_SECONDS: "5"
+    ports:
+      - "8080:8001"
+    volumes:
+      - orders-data:/data
+    depends_on:
+      inventory:
+        condition: service_healthy
+      payments:
+        condition: service_healthy
+      shipping:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/app/.venv/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=2).read()"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+      start_period: 2s
+
+volumes:
+  orders-data:
+  inventory-data:
+  payments-data:
+  shipping-data:

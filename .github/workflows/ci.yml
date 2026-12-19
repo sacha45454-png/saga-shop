@@ -1,0 +1,180 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    name: "pytest: Python 3.11 + saga e2e"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.14.0"
+          enable-cache: true
+      - name: Install Python 3.11
+        run: uv python install 3.11
+      - name: Sync dependencies from lockfile
+        run: uv sync --locked
+      - name: "Check Python version (3.11)"
+        run: uv run python --version
+      - name: "Run pytest (unit + live 4-service e2e)"
+        run: uv run --locked pytest -q
+
+  compose:
+    name: "Docker Compose smoke test (Saga scenarios)"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Show Docker versions
+        run: |
+          docker --version
+          docker compose version
+      - name: Build and start services
+        run: docker compose up --build -d --wait
+      - name: Smoke test Saga scenarios
+        run: |
+          set -euo pipefail
+          BASE=http://127.0.0.1:8080
+          for i in $(seq 1 30); do
+            if curl -fsS "$BASE/health" > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          curl -fsS "$BASE/health"
+          echo
+          curl -fsS "$BASE/api/products" | grep -q '"product_id":"keyboard"'
+          curl -fsS "$BASE/" | grep -q 'SagaShop'
+          curl -fsS "$BASE/docs" | grep -q 'Swagger UI'
+          echo "UI, Swagger and products proxy are available"
+
+          python3 - <<'PY'
+          import json
+          import urllib.error
+          import urllib.request
+
+          BASE = "http://127.0.0.1:8080"
+
+          def call(method, path, body=None, expect=200):
+              data = json.dumps(body, ensure_ascii=False).encode("utf-8") if body is not None else None
+              req = urllib.request.Request(
+                  BASE + path,
+                  data=data,
+                  method=method,
+                  headers={"Content-Type": "application/json"},
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=10) as response:
+                      status = response.status
+                      raw = response.read()
+              except urllib.error.HTTPError as exc:
+                  status = exc.code
+                  raw = exc.read()
+              assert status == expect, f"{method} {path}: expected {expect}, got {status}: {raw[:300]!r}"
+              try:
+                  payload = json.loads(raw.decode("utf-8"))
+              except ValueError:
+                  payload = raw.decode("utf-8", "replace")
+              return payload
+
+          def stock_of(product_id):
+              products = {p["product_id"]: p for p in call("GET", "/api/products")}
+              return products[product_id]["stock"]
+
+          def order(customer, items, city="Москва", street="Тестовая улица, 1"):
+              return call(
+                  "POST",
+                  "/api/orders",
+                  {
+                      "customer_name": customer,
+                      "items": items,
+                      "address": {"city": city, "street": street},
+                  },
+                  expect=201,
+              )
+
+          # 1. Успешная сага: все шаги вперёд.
+          keyboard_before, mouse_before = stock_of("keyboard"), stock_of("mouse")
+          ok = order("CI Success", [{"product_id": "keyboard", "quantity": 1}, {"product_id": "mouse", "quantity": 2}])
+          assert ok["status"] == "COMPLETED", ok
+          assert ok["reason"] is None and ok["total_rub"] == 12900, ok
+          steps = [(s["step"], s["kind"], s["status"]) for s in ok["steps"]]
+          assert ("inventory.reserve", "forward", "ok") in steps, steps
+          assert ("payment.authorize", "forward", "ok") in steps, steps
+          assert ("shipping.create", "forward", "ok") in steps, steps
+          assert steps[-1] == ("saga.result", "result", "completed"), steps
+          assert stock_of("keyboard") == keyboard_before - 1
+          assert stock_of("mouse") == mouse_before - 2
+          fetched = call("GET", f"/api/orders/{ok['order_id']}")
+          assert fetched["status"] == "COMPLETED" and len(fetched["steps"]) == 4
+          print("1. success saga -> COMPLETED, total 12900, stock decremented")
+
+          # 2. Банк отклонил платёж: склад компенсирован.
+          laptop_before = stock_of("laptop")
+          declined = order("CI Declined", [{"product_id": "laptop", "quantity": 1}])
+          assert declined["status"] == "REJECTED" and declined["reason"] == "payment_declined", declined
+          assert declined["total_rub"] == 78000
+          steps = [(s["step"], s["kind"], s["status"]) for s in declined["steps"]]
+          assert ("payment.authorize", "forward", "failed") in steps, steps
+          assert ("inventory.release", "compensation", "ok") in steps, steps
+          assert steps[-1] == ("saga.result", "result", "rejected"), steps
+          assert stock_of("laptop") == laptop_before
+          print("2. payment declined -> REJECTED, inventory released, stock restored")
+
+          # 3. Доставка не приняла город: возврат платежа и резерва.
+          monitor_before = stock_of("monitor")
+          cancelled = order("CI Shipping", [{"product_id": "monitor", "quantity": 1}], city="Магадан")
+          assert cancelled["status"] == "CANCELLED" and cancelled["reason"] == "unsupported_destination", cancelled
+          steps = [(s["step"], s["kind"], s["status"]) for s in cancelled["steps"]]
+          assert ("shipping.create", "forward", "failed") in steps, steps
+          assert ("payment.refund", "compensation", "ok") in steps, steps
+          assert ("inventory.release", "compensation", "ok") in steps, steps
+          assert steps[-1] == ("saga.result", "result", "cancelled"), steps
+          assert stock_of("monitor") == monitor_before
+          print("3. shipping rejected -> CANCELLED, payment refunded, inventory released")
+
+          # 4. Недостаточно товара: сага останавливается на первом шаге.
+          mouse_before = stock_of("mouse")
+          shortage = order("CI Shortage", [{"product_id": "mouse", "quantity": 100}])
+          assert shortage["status"] == "REJECTED" and shortage["reason"] == "insufficient_stock", shortage
+          steps = [(s["step"], s["kind"], s["status"]) for s in shortage["steps"]]
+          assert ("inventory.reserve", "forward", "failed") in steps, steps
+          assert not any(s[1] == "compensation" for s in steps), steps
+          assert stock_of("mouse") == mouse_before
+          print("4. insufficient stock -> REJECTED at step 1, no side effects")
+
+          # 5. Валидация и 404.
+          call("POST", "/api/orders", {"customer_name": "CI"}, expect=422)
+          call("GET", "/api/orders/ord_does_not_exist", expect=404)
+          unknown = order("CI Unknown", [{"product_id": "teapot", "quantity": 1}])
+          assert unknown["status"] == "REJECTED" and unknown["reason"] == "product_not_found", unknown
+          print("5. validation 422, unknown order 404, unknown product rejected")
+
+          # 6. Повторный GET после перезапуска orders сохраняет данные.
+          open("/tmp/ci-success-order-id", "w").write(ok["order_id"])
+          PY
+
+          ORDER_ID=$(cat /tmp/ci-success-order-id)
+          echo "Restarting only the orders service..."
+          docker compose restart orders
+          for i in $(seq 1 30); do
+            if curl -fsS "$BASE/health" > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          curl -fsS "$BASE/api/orders/$ORDER_ID" | grep -q '"status":"COMPLETED"'
+          curl -fsS "$BASE/api/orders/$ORDER_ID" | grep -q '"total_rub":12900'
+          echo "Order $ORDER_ID survived docker compose restart orders"
+      - name: Show compose logs on failure
+        if: failure()
+        run: docker compose logs --no-color
+      - name: Stop services
+        if: always()
+        run: docker compose down -v

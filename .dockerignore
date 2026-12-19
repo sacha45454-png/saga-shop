@@ -1,0 +1,15 @@
+.git
+.github
+.venv
+.pytest_cache
+.data
+**/__pycache__
+**/*.pyc
+*.db
+*.db-shm
+*.db-wal
+docs
+presentation
+tests
+scripts
+README.md
