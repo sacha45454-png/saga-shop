@@ -184,7 +184,7 @@ flowchart LR
 │   ├── slides_part2.py           # слайды 8–11: код и три демо-сценария
 │   └── slides_part3.py           # слайды 12–13: тесты, CI, границы, выводы
 └── docs/
-    ├── logs/                     # реальные логи: pytest, demo-проверка, пример ответа API
+    ├── logs/                     # реальные логи: pytest, demo-проверка, пример ответа API, логи CI
     └── screenshots/              # скриншоты веб-панели (3 сценария) и Swagger UI
 ```
 
@@ -641,7 +641,51 @@ Workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) запускае
    - `docker compose restart orders` — после перезапуска только оркестратора успешный заказ по-прежнему читается из `orders-data` (`COMPLETED`, 12 900 ₽);
    - при ошибке выводятся `docker compose logs`, в конце всегда выполняется `docker compose down -v`.
 
-<!-- CI_RESULTS -->
+### Результаты запуска CI
+
+Первый запуск после публикации — [`50534318062`](https://github.com/sacha45454-png/prog5-saga-orchestration/actions/runs/50534318062) от коммита `b16fcbb` (`main`): `status: completed`, `conclusion: success`, оба job зелёные. Полные логи job сохранены в [`docs/logs/pytest-ci.log`](docs/logs/pytest-ci.log) и [`docs/logs/compose-ci.log`](docs/logs/compose-ci.log).
+
+| Job | Результат | Runner | Время (UTC) | Ключевые строки лога |
+|---|---|---|---|---|
+| `pytest: Python 3.11 + saga e2e` | success | `ubuntu-26.04` | 20:12:40 → 20:12:55 | `Installed Python 3.11.18 in 440ms`, `Installed 22 packages in 6ms`, `25 passed in 1.77s` |
+| `Docker Compose smoke test (Saga scenarios)` | success | `ubuntu-26.04`, Docker 29.4.2, Compose v5.1.3 | 20:12:27 → 20:13:03 | образ `prog5-saga:local` собран, 4 контейнера `Healthy`, все проверки и `restart orders` пройдены |
+
+Фрагмент лога job `pytest` ([`docs/logs/pytest-ci.log`](docs/logs/pytest-ci.log)):
+
+```text
+Using CPython 3.11.18
+Installed 22 packages in 6ms
+Python 3.11.18
+.........................                                                [100%]
+25 passed in 1.77s
+```
+
+Фрагмент лога job `compose` ([`docs/logs/compose-ci.log`](docs/logs/compose-ci.log)):
+
+```text
+Docker version 29.4.2, build 055a478
+Docker Compose version v5.1.3
+ Image prog5-saga:local Built
+ Container prog5-saga-orchestration-inventory-1 Healthy
+ Container prog5-saga-orchestration-payments-1 Healthy
+ Container prog5-saga-orchestration-shipping-1 Healthy
+ Container prog5-saga-orchestration-orders-1 Healthy
+
+{"status":"ok","service":"orders"}
+UI, Swagger and products proxy are available
+1. success saga -> COMPLETED, total 12900, stock decremented
+2. payment declined -> REJECTED, inventory released, stock restored
+3. shipping rejected -> CANCELLED, payment refunded, inventory released
+4. insufficient stock -> REJECTED at step 1, no side effects
+5. validation 422, unknown order 404, unknown product rejected
+Restarting only the orders service...
+ Container prog5-saga-orchestration-orders-1 Restarting
+ Container prog5-saga-orchestration-orders-1 Started
+curl: (56) Recv failure: Connection reset by peer
+Order ord_6a4c3592a37e survived docker compose restart orders
+```
+
+Строка `curl: (56) Recv failure: Connection reset by peer` в логе ожидаема: цикл ожидания `/health` после `docker compose restart orders` делает первый запрос в момент, когда контейнер ещё закрывает старое соединение; следующая итерация получает `200 OK`, и заказ `ord_6a4c3592a37e` читается из сохранившегося тома `orders-data` (`COMPLETED`, 12 900 ₽). После проверки стенд останавливается командой `docker compose down -v` (все четыре тома и сеть удаляются — в логе видно `Removed`).
 
 ## Ограничения прототипа и направления развития
 

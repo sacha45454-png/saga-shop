@@ -1,0 +1,269 @@
+Current runner version: '2.338.2'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261207.648
+Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+Build Date: 2026-12-07T12:11:09Z
+Worker ID: {0a67dd6a-1a7e-46e3-8140-e4ca5f1c8371}
+Region: us-west-2
+Cloud: AWS
+##[endgroup]
+##[group]Operating System
+Ubuntu
+26.04.1
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-26.04
+Version: 20261214.36.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+##[endgroup]
+##[group]GITHUB_TOKEN Permissions
+Contents: read
+Metadata: read
+Packages: read
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Download action repository 'astral-sh/setup-uv@v10.4.2' (SHA:36300bab3f61b84e19f32b6bd26b7897f3c7e951)
+Complete job name: pytest: Python 3.11 + saga e2e
+##[group]Run actions/checkout@v7
+with:
+  repository: sacha45454-png/prog5-saga-orchestration
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+##[endgroup]
+Syncing repository: sacha45454-png/prog5-saga-orchestration
+##[group]Getting Git version info
+Working directory is '/home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration'
+[command]/usr/bin/git version
+git version 2.56.1
+##[endgroup]
+Temporarily overriding HOME='/home/runner/work/_temp/6e86a24d-c695-48b7-8071-7be2e231d88a' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration
+Deleting the contents of '/home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration'
+##[group]Determining repository object format
+##[endgroup]
+##[group]Initializing the repository
+[command]/usr/bin/git init /home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration/.git/
+[command]/usr/bin/git remote add origin https://github.com/sacha45454-png/prog5-saga-orchestration
+##[endgroup]
+##[group]Disabling automatic garbage collection
+[command]/usr/bin/git config --local gc.auto 0
+##[endgroup]
+##[group]Setting up auth
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+[command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-d9a3d51a-694b-4530-9a32-758a1c9944f9.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration/.git.path /home/runner/work/_temp/git-credentials-d9a3d51a-694b-4530-9a32-758a1c9944f9.config
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-d9a3d51a-694b-4530-9a32-758a1c9944f9.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-d9a3d51a-694b-4530-9a32-758a1c9944f9.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-d9a3d51a-694b-4530-9a32-758a1c9944f9.config
+##[endgroup]
+##[group]Fetching the repository
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b16fcbbd383f759b23cd9011b79c5a4f5e87b4aa:refs/remotes/origin/main
+From https://github.com/sacha45454-png/prog5-saga-orchestration
+ * [new ref]         b16fcbbd383f759b23cd9011b79c5a4f5e87b4aa -> origin/main
+[command]/usr/bin/git branch --list --remote origin/main
+  origin/main
+[command]/usr/bin/git rev-parse refs/remotes/origin/main
+b16fcbbd383f759b23cd9011b79c5a4f5e87b4aa
+##[endgroup]
+##[group]Determining the checkout info
+##[endgroup]
+[command]/usr/bin/git sparse-checkout disable
+[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+##[group]Checking out the ref
+[command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Switched to a new branch 'main'
+branch 'main' set up to track 'origin/main'.
+##[endgroup]
+[command]/usr/bin/git log -1 --format=%H
+b16fcbbd383f759b23cd9011b79c5a4f5e87b4aa
+##[group]Run astral-sh/setup-uv@v10.4.2
+with:
+  version: 0.14.0
+  enable-cache: true
+  activate-environment: false
+  no-project: false
+  working-directory: /home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration
+  require-checksums: false
+  github-token: ***
+  cache-dependency-glob: **/*requirements*.txt
+**/*requirements*.in
+**/*constraints*.txt
+**/*constraints*.in
+**/pyproject.toml
+**/uv.lock
+**/*.py.lock
+
+  restore-cache: true
+  save-cache: auto
+  prune-cache: false
+  cache-python: false
+  ignore-nothing-to-cache: false
+  ignore-empty-workdir: false
+  download-from-astral-mirror: true
+  add-problem-matchers: true
+  quiet: false
+  resolution-strategy: highest
+##[endgroup]
+Fetching manifest data from https://releases.astral.sh/github/versions/main/v1/uv.ndjson ...
+Downloading uv from "https://releases.astral.sh/github/uv/releases/download/0.14.0/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+[command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/371725a3-7848-4cd3-9220-c51d38e241c8 -f /home/runner/work/_temp/24c55934-8167-4588-97c7-20e8fa9b3d68
+Added /home/runner/.local/bin to the path
+Added /opt/hostedtoolcache/uv/0.14.0/x86_64 to the path
+Set UV_PYTHON_INSTALL_DIR to /home/runner/work/_temp/uv-python-dir
+Added /home/runner/work/_temp/uv-python-dir to the path
+Set UV_CACHE_DIR to /home/runner/work/_temp/setup-uv-cache
+Successfully installed uv version 0.14.0
+Searching files using cache dependency glob: /home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration/**/*requirements*.txt,/home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration/**/*requirements*.in,/home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration/**/*constraints*.txt,/home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration/**/*constraints*.in,/home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration/**/pyproject.toml,/home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration/**/uv.lock,/home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration/**/*.py.lock
+/home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration/pyproject.toml
+/home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration/uv.lock
+Found 2 files to hash.
+Trying to restore cache from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-unknown-dc6e7ec5a3b411b2ea506b92b850b431193caa3f9ff48f3eb692be8081fc1431
+No GitHub Actions cache found for key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-unknown-dc6e7ec5a3b411b2ea506b92b850b431193caa3f9ff48f3eb692be8081fc1431
+##[group]Run uv python install 3.11
+uv python install 3.11
+shell: /usr/bin/bash -e {0}
+env:
+  UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+  UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+##[endgroup]
+Downloading cpython-3.11.18-linux-x86_64-gnu (download) (27.2MiB)
+ Downloaded cpython-3.11.18-linux-x86_64-gnu (download)
+Installed Python 3.11.18 in 440ms
+ + cpython-3.11.18-linux-x86_64-gnu (python3.11)
+##[group]Run uv sync --locked
+uv sync --locked
+shell: /usr/bin/bash -e {0}
+env:
+  UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+  UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+##[endgroup]
+Using CPython 3.11.18
+Creating virtual environment at: .venv
+Resolved 24 packages in 0.62ms
+Downloading pygments (1.2MiB)
+Downloading pydantic-core (2.2MiB)
+ Downloaded pygments
+ Downloaded pydantic-core
+Prepared 22 packages in 264ms
+Installed 22 packages in 6ms
+ + annotated-doc==0.0.7
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + certifi==2026.11.20
+ + click==8.5.1
+ + fastapi==0.168.3
+ + h11==0.16.0
+ + httpcore==1.0.9
+ + httpx==0.29.0
+ + idna==3.22
+ + iniconfig==2.3.1
+ + opentelemetry-api==1.46.2
+ + packaging==26.4
+ + pluggy==1.7.0
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pygments==2.21.0
+ + pytest==9.2.0
+ + starlette==1.11.2
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + uvicorn==0.58.0
+##[group]Run uv run python --version
+uv run python --version
+shell: /usr/bin/bash -e {0}
+env:
+  UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+  UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+##[endgroup]
+Python 3.11.18
+##[group]Run uv run --locked pytest -q
+uv run --locked pytest -q
+shell: /usr/bin/bash -e {0}
+env:
+  UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+  UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+##[endgroup]
+.........................                                                [100%]
+25 passed in 1.77s
+Post job cleanup.
+UV_CACHE_DIR is already set to /home/runner/work/_temp/setup-uv-cache
+UV_PYTHON_INSTALL_DIR is already set to /home/runner/work/_temp/uv-python-dir
+Including uv cache path: /home/runner/work/_temp/setup-uv-cache
+[command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration --files-from manifest.txt --use-compress-program zstdmt
+Sent 5307807 of 5307807 (100.0%), 5.1 MBs/sec
+uv cache saved with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-unknown-dc6e7ec5a3b411b2ea506b92b850b431193caa3f9ff48f3eb692be8081fc1431
+Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/c1c963c1-90a3-4bc7-9802-2d146d4b28ca' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+includeif.gitdir:/home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration/.git.path
+includeif.gitdir:/home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration/.git/worktrees/*.path
+includeif.gitdir:/github/workspace/.git.path
+includeif.gitdir:/github/workspace/.git/worktrees/*.path
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration/.git.path
+/home/runner/work/_temp/git-credentials-d9a3d51a-694b-4530-9a32-758a1c9944f9.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-d9a3d51a\-694b\-4530\-9a32\-758a1c9944f9\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration/.git/worktrees/*.path
+/home/runner/work/_temp/git-credentials-d9a3d51a-694b-4530-9a32-758a1c9944f9.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-d9a3d51a\-694b\-4530\-9a32\-758a1c9944f9\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+/github/runner_temp/git-credentials-d9a3d51a-694b-4530-9a32-758a1c9944f9.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-d9a3d51a\-694b\-4530\-9a32\-758a1c9944f9\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+/github/runner_temp/git-credentials-d9a3d51a-694b-4530-9a32-758a1c9944f9.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-d9a3d51a\-694b\-4530\-9a32\-758a1c9944f9\.config
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Removing credentials config '/home/runner/work/_temp/git-credentials-d9a3d51a-694b-4530-9a32-758a1c9944f9.config'
+Cleaning up orphan processes

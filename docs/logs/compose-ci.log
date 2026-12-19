@@ -1,0 +1,542 @@
+Current runner version: '2.338.2'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261207.648
+Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+Build Date: 2026-12-07T12:11:09Z
+Worker ID: {ddc9816e-23f6-4656-9ed7-170fb208540a}
+Region: centralus
+Cloud: Azure
+##[endgroup]
+##[group]Operating System
+Ubuntu
+26.04.1
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-26.04
+Version: 20261214.36.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+##[endgroup]
+##[group]GITHUB_TOKEN Permissions
+Contents: read
+Metadata: read
+Packages: read
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Complete job name: Docker Compose smoke test (Saga scenarios)
+##[group]Run actions/checkout@v7
+with:
+  repository: sacha45454-png/prog5-saga-orchestration
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+##[endgroup]
+Syncing repository: sacha45454-png/prog5-saga-orchestration
+##[group]Getting Git version info
+Working directory is '/home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration'
+[command]/usr/bin/git version
+git version 2.56.1
+##[endgroup]
+Temporarily overriding HOME='/home/runner/work/_temp/44790665-8c76-4c51-886b-3ac454419bc1' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration
+Deleting the contents of '/home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration'
+##[group]Determining repository object format
+##[endgroup]
+##[group]Initializing the repository
+[command]/usr/bin/git init /home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration/.git/
+[command]/usr/bin/git remote add origin https://github.com/sacha45454-png/prog5-saga-orchestration
+##[endgroup]
+##[group]Disabling automatic garbage collection
+[command]/usr/bin/git config --local gc.auto 0
+##[endgroup]
+##[group]Setting up auth
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+[command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-25113a83-93ef-455f-8334-fa23d4e1fca0.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration/.git.path /home/runner/work/_temp/git-credentials-25113a83-93ef-455f-8334-fa23d4e1fca0.config
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-25113a83-93ef-455f-8334-fa23d4e1fca0.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-25113a83-93ef-455f-8334-fa23d4e1fca0.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-25113a83-93ef-455f-8334-fa23d4e1fca0.config
+##[endgroup]
+##[group]Fetching the repository
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b16fcbbd383f759b23cd9011b79c5a4f5e87b4aa:refs/remotes/origin/main
+From https://github.com/sacha45454-png/prog5-saga-orchestration
+ * [new ref]         b16fcbbd383f759b23cd9011b79c5a4f5e87b4aa -> origin/main
+[command]/usr/bin/git branch --list --remote origin/main
+  origin/main
+[command]/usr/bin/git rev-parse refs/remotes/origin/main
+b16fcbbd383f759b23cd9011b79c5a4f5e87b4aa
+##[endgroup]
+##[group]Determining the checkout info
+##[endgroup]
+[command]/usr/bin/git sparse-checkout disable
+[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+##[group]Checking out the ref
+[command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Switched to a new branch 'main'
+branch 'main' set up to track 'origin/main'.
+##[endgroup]
+[command]/usr/bin/git log -1 --format=%H
+b16fcbbd383f759b23cd9011b79c5a4f5e87b4aa
+##[group]Run docker --version
+docker --version
+docker compose version
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+Docker version 29.4.2, build 055a478
+Docker Compose version v5.1.3
+##[group]Run docker compose up --build -d --wait
+docker compose up --build -d --wait
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+ Image prog5-saga:local Building 
+ Image prog5-saga:local Building 
+ Image prog5-saga:local Building 
+ Image prog5-saga:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.18kB done
+#1 DONE 0.0s
+
+#2 [payments internal] load build definition from Dockerfile
+#2 transferring dockerfile: 452B 0.0s done
+#2 DONE 0.1s
+
+#3 [payments internal] load metadata for docker.io/library/python:3.11-slim-bookworm
+#3 ...
+
+#4 [auth] library/python:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#5 [payments internal] load metadata for ghcr.io/astral-sh/uv:0.14.0
+#5 DONE 0.8s
+
+#3 [payments internal] load metadata for docker.io/library/python:3.11-slim-bookworm
+#3 DONE 0.7s
+
+#6 [orders internal] load .dockerignore
+#6 transferring context: 170B done
+#6 DONE 0.0s
+
+#7 [inventory internal] load build context
+#7 transferring context: 136.16kB done
+#7 DONE 0.0s
+
+#8 [inventory] FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f
+#8 resolve ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f 0.0s done
+#8 sha256:47e84a5b9dcc72a778c5c515921cea8ad462682ec82957ab9b26a98ab907379f 98B / 98B 0.1s done
+#8 sha256:fe5dc6a473851d46626df232aee8a1a785beb9f03bec4e9bad0b1f079e6e9ae3 0B / 19.90MB 0.2s
+#8 sha256:fe5dc6a473851d46626df232aee8a1a785beb9f03bec4e9bad0b1f079e6e9ae3 13.63MB / 19.90MB 0.3s
+#8 sha256:fe5dc6a473851d46626df232aee8a1a785beb9f03bec4e9bad0b1f079e6e9ae3 19.90MB / 19.90MB 0.5s
+#8 sha256:fe5dc6a473851d46626df232aee8a1a785beb9f03bec4e9bad0b1f079e6e9ae3 19.90MB / 19.90MB 0.6s done
+#8 extracting sha256:fe5dc6a473851d46626df232aee8a1a785beb9f03bec4e9bad0b1f079e6e9ae3
+#8 extracting sha256:fe5dc6a473851d46626df232aee8a1a785beb9f03bec4e9bad0b1f079e6e9ae3 0.2s done
+#8 extracting sha256:fe5dc6a473851d46626df232aee8a1a785beb9f03bec4e9bad0b1f079e6e9ae3 0.2s done
+#8 extracting sha256:47e84a5b9dcc72a778c5c515921cea8ad462682ec82957ab9b26a98ab907379f done
+#8 DONE 0.9s
+
+#9 [inventory stage-0 1/7] FROM docker.io/library/python:3.11-slim-bookworm@sha256:239247b4474bd06f64928957080b8b3f0e6b889288c1d1c9cbe77ad489628254
+#9 resolve docker.io/library/python:3.11-slim-bookworm@sha256:239247b4474bd06f64928957080b8b3f0e6b889288c1d1c9cbe77ad489628254 0.0s done
+#9 sha256:0741e9ab4be08052b474be4751bfe2fba79de6cd78fce7f8f587ab026a77bab8 248B / 248B 0.1s done
+#9 sha256:c018e305cfbcb771f6746af547f204fe7a5ecb698edc25d859bdbfb30cb72f99 3.34MB / 3.34MB 0.2s done
+#9 sha256:f4644834a55281ef91e355dc9c3b17f28ddf5a19d9e7585b422537855136ee84 16.04MB / 16.04MB 0.6s done
+#9 sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 28.25MB / 28.25MB 0.6s done
+#9 extracting sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200
+#9 extracting sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 0.5s done
+#9 extracting sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 0.5s done
+#9 extracting sha256:c018e305cfbcb771f6746af547f204fe7a5ecb698edc25d859bdbfb30cb72f99 0.1s done
+#9 extracting sha256:f4644834a55281ef91e355dc9c3b17f28ddf5a19d9e7585b422537855136ee84
+#9 extracting sha256:f4644834a55281ef91e355dc9c3b17f28ddf5a19d9e7585b422537855136ee84 0.3s done
+#9 extracting sha256:f4644834a55281ef91e355dc9c3b17f28ddf5a19d9e7585b422537855136ee84 0.3s done
+#9 extracting sha256:0741e9ab4be08052b474be4751bfe2fba79de6cd78fce7f8f587ab026a77bab8 done
+#9 DONE 1.6s
+
+#10 [orders stage-0 2/7] COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /uvx /bin/
+#10 DONE 3.5s
+
+#11 [inventory stage-0 3/7] WORKDIR /app
+#11 DONE 0.0s
+
+#12 [payments stage-0 4/7] COPY pyproject.toml uv.lock ./
+#12 DONE 0.0s
+
+#13 [shipping stage-0 5/7] RUN uv sync --locked --no-dev
+#13 0.300 Using CPython 3.11.18 interpreter at: /usr/local/bin/python3
+#13 0.300 Creating virtual environment at: .venv
+#13 0.302 Resolved 24 packages in 0.77ms
+#13 0.391 Downloading pydantic-core (2.2MiB)
+#13 0.598  Downloaded pydantic-core
+#13 0.598 Prepared 17 packages in 295ms
+#13 0.699 Installed 17 packages in 100ms
+#13 0.991 Bytecode compiled 429 files in 291ms
+#13 0.991  + annotated-doc==0.0.7
+#13 0.991  + annotated-types==0.8.0
+#13 0.991  + anyio==4.16.0
+#13 0.991  + certifi==2026.11.20
+#13 0.991  + click==8.5.1
+#13 0.991  + fastapi==0.168.3
+#13 0.991  + h11==0.16.0
+#13 0.991  + httpcore==1.0.9
+#13 0.991  + httpx==0.29.0
+#13 0.991  + idna==3.22
+#13 0.991  + opentelemetry-api==1.46.2
+#13 0.991  + pydantic==2.14.4
+#13 0.992  + pydantic-core==2.50.5
+#13 0.992  + starlette==1.11.2
+#13 0.992  + typing-extensions==4.16.0
+#13 0.992  + typing-inspection==0.4.5
+#13 0.992  + uvicorn==0.58.0
+#13 DONE 1.1s
+
+#14 [inventory stage-0 6/7] COPY saga_shop ./saga_shop
+#14 DONE 0.0s
+
+#15 [inventory stage-0 7/7] RUN mkdir -p /data
+#15 DONE 0.1s
+
+#16 [payments] exporting to image
+#16 exporting layers
+#16 exporting layers 1.5s done
+#16 exporting manifest sha256:98e6ca1e16b97ecfa7a660fc520b592a42564752f99195b18a21ffe00adcefc6 done
+#16 exporting config sha256:1a8a117182bb8bc71eaefe6d0a77dfa1a6a0c8cd0c71d35ab7162192917a26a3 done
+#16 exporting attestation manifest sha256:5bf0c1ddcd31629970b1022c06fd71e20ac9d7b418e8249a49727d4c9c5b6a96 0.0s done
+#16 exporting manifest list sha256:9510b719a66c52f05cc86ddc30f3325a57d3ec3c62433c23553d94b617c1ebb0 done
+#16 naming to docker.io/library/prog5-saga:local done
+#16 unpacking to docker.io/library/prog5-saga:local
+#16 unpacking to docker.io/library/prog5-saga:local 0.9s done
+#16 DONE 2.5s
+
+#17 [inventory] exporting to image
+#17 exporting layers 1.5s done
+#17 exporting manifest sha256:41034752c718510f7984cd8fb5254902ed5d55881f7aa4df43cdec089dc61e1b done
+#17 exporting config sha256:a0ab143fc607ecca56cb92e7044352485b6712ef15efd903300e34604a3d40d6 done
+#17 exporting attestation manifest sha256:ab5f35b38f13ba2a3d2d8ba42a1fdd7f662515a49762601c5a78a3c26ad92753 0.0s done
+#17 exporting manifest list sha256:b5ec6f5770d6caecd2b3079fd1a83b97dbae4669bc7710186b9b1347b5acb156 done
+#17 naming to docker.io/library/prog5-saga:local done
+#17 unpacking to docker.io/library/prog5-saga:local 0.9s done
+#17 DONE 2.5s
+
+#18 [orders] exporting to image
+#18 exporting layers 1.5s done
+#18 exporting manifest sha256:817ca3ea8d47cc2179314279a1b43e45798470bb0c3668e759f21e0e9fc83e43 done
+#18 exporting config sha256:a3933beecc2125b33dafb29944f8c097bdae820c159355b33f877438cc29e180 done
+#18 exporting attestation manifest sha256:29c0519db2aaa55d89b7e4155e2381e37d91ef2692e61dee88eba11bbad5a7f4 0.0s done
+#18 exporting manifest list sha256:e1ec2ab2a01a909fabafb02dd6181394a941282b1d3450bb802f4f618f5b3043 done
+#18 naming to docker.io/library/prog5-saga:local done
+#18 unpacking to docker.io/library/prog5-saga:local 0.9s done
+#18 DONE 2.5s
+
+#19 [shipping] exporting to image
+#19 exporting layers 1.5s done
+#19 exporting manifest sha256:c1f6b612281a070e8eda513e00b010fc0013ea70770e0297ec3efce86df54480 done
+#19 exporting config sha256:49d0d57b2a8a0342646f36f2f4e43f32ed802a7156f0be5377469b5d7c0d0893 done
+#19 exporting attestation manifest sha256:90ac3056203c55b97dac5c46c695bf0e80b50fdd951412eb21c885aef771aad9 0.0s done
+#19 exporting manifest list sha256:fb3f1ced95d77d238197eaafc4f52bb5cd4b4a0da241f91e1a06d1806fffa227 0.0s done
+#19 naming to docker.io/library/prog5-saga:local done
+#19 unpacking to docker.io/library/prog5-saga:local 0.9s done
+#19 DONE 2.5s
+
+#20 [orders] resolving provenance for metadata file
+#20 DONE 0.0s
+
+#21 [shipping] resolving provenance for metadata file
+#21 DONE 0.0s
+
+#22 [inventory] resolving provenance for metadata file
+#22 DONE 0.0s
+
+#23 [payments] resolving provenance for metadata file
+#23 DONE 0.0s
+ Image prog5-saga:local Built 
+ Image prog5-saga:local Built 
+ Image prog5-saga:local Built 
+ Image prog5-saga:local Built 
+ Network prog5-saga-orchestration_default Creating 
+ Network prog5-saga-orchestration_default Created 
+ Volume prog5-saga-orchestration_payments-data Creating 
+ Volume prog5-saga-orchestration_payments-data Created 
+ Volume prog5-saga-orchestration_shipping-data Creating 
+ Volume prog5-saga-orchestration_shipping-data Created 
+ Volume prog5-saga-orchestration_orders-data Creating 
+ Volume prog5-saga-orchestration_orders-data Created 
+ Volume prog5-saga-orchestration_inventory-data Creating 
+ Volume prog5-saga-orchestration_inventory-data Created 
+ Container prog5-saga-orchestration-shipping-1 Creating 
+ Container prog5-saga-orchestration-inventory-1 Creating 
+ Container prog5-saga-orchestration-payments-1 Creating 
+ Container prog5-saga-orchestration-shipping-1 Created 
+ Container prog5-saga-orchestration-payments-1 Created 
+ Container prog5-saga-orchestration-inventory-1 Created 
+ Container prog5-saga-orchestration-orders-1 Creating 
+ Container prog5-saga-orchestration-orders-1 Created 
+ Container prog5-saga-orchestration-shipping-1 Starting 
+ Container prog5-saga-orchestration-payments-1 Starting 
+ Container prog5-saga-orchestration-inventory-1 Starting 
+ Container prog5-saga-orchestration-payments-1 Started 
+ Container prog5-saga-orchestration-inventory-1 Started 
+ Container prog5-saga-orchestration-shipping-1 Started 
+ Container prog5-saga-orchestration-inventory-1 Waiting 
+ Container prog5-saga-orchestration-payments-1 Waiting 
+ Container prog5-saga-orchestration-shipping-1 Waiting 
+ Container prog5-saga-orchestration-payments-1 Healthy 
+ Container prog5-saga-orchestration-inventory-1 Healthy 
+ Container prog5-saga-orchestration-shipping-1 Healthy 
+ Container prog5-saga-orchestration-orders-1 Starting 
+ Container prog5-saga-orchestration-orders-1 Started 
+ Container prog5-saga-orchestration-payments-1 Waiting 
+ Container prog5-saga-orchestration-shipping-1 Waiting 
+ Container prog5-saga-orchestration-orders-1 Waiting 
+ Container prog5-saga-orchestration-inventory-1 Waiting 
+ Container prog5-saga-orchestration-inventory-1 Healthy 
+ Container prog5-saga-orchestration-shipping-1 Healthy 
+ Container prog5-saga-orchestration-payments-1 Healthy 
+ Container prog5-saga-orchestration-orders-1 Healthy 
+##[group]Run set -euo pipefail
+set -euo pipefail
+BASE=http://127.0.0.1:8080
+for i in $(seq 1 30); do
+  if curl -fsS "$BASE/health" > /dev/null; then
+    break
+  fi
+  sleep 1
+done
+curl -fsS "$BASE/health"
+echo
+curl -fsS "$BASE/api/products" | grep -q '"product_id":"keyboard"'
+curl -fsS "$BASE/" | grep -q 'SagaShop'
+curl -fsS "$BASE/docs" | grep -q 'Swagger UI'
+echo "UI, Swagger and products proxy are available"
+
+python3 - <<'PY'
+import json
+import urllib.error
+import urllib.request
+
+BASE = "http://127.0.0.1:8080"
+
+def call(method, path, body=None, expect=200):
+    data = json.dumps(body, ensure_ascii=False).encode("utf-8") if body is not None else None
+    req = urllib.request.Request(
+        BASE + path,
+        data=data,
+        method=method,
+        headers={"Content-Type": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=10) as response:
+            status = response.status
+            raw = response.read()
+    except urllib.error.HTTPError as exc:
+        status = exc.code
+        raw = exc.read()
+    assert status == expect, f"{method} {path}: expected {expect}, got {status}: {raw[:300]!r}"
+    try:
+        payload = json.loads(raw.decode("utf-8"))
+    except ValueError:
+        payload = raw.decode("utf-8", "replace")
+    return payload
+
+def stock_of(product_id):
+    products = {p["product_id"]: p for p in call("GET", "/api/products")}
+    return products[product_id]["stock"]
+
+def order(customer, items, city="Москва", street="Тестовая улица, 1"):
+    return call(
+        "POST",
+        "/api/orders",
+        {
+            "customer_name": customer,
+            "items": items,
+            "address": {"city": city, "street": street},
+        },
+        expect=201,
+    )
+
+# 1. Успешная сага: все шаги вперёд.
+keyboard_before, mouse_before = stock_of("keyboard"), stock_of("mouse")
+ok = order("CI Success", [{"product_id": "keyboard", "quantity": 1}, {"product_id": "mouse", "quantity": 2}])
+assert ok["status"] == "COMPLETED", ok
+assert ok["reason"] is None and ok["total_rub"] == 12900, ok
+steps = [(s["step"], s["kind"], s["status"]) for s in ok["steps"]]
+assert ("inventory.reserve", "forward", "ok") in steps, steps
+assert ("payment.authorize", "forward", "ok") in steps, steps
+assert ("shipping.create", "forward", "ok") in steps, steps
+assert steps[-1] == ("saga.result", "result", "completed"), steps
+assert stock_of("keyboard") == keyboard_before - 1
+assert stock_of("mouse") == mouse_before - 2
+fetched = call("GET", f"/api/orders/{ok['order_id']}")
+assert fetched["status"] == "COMPLETED" and len(fetched["steps"]) == 4
+print("1. success saga -> COMPLETED, total 12900, stock decremented")
+
+# 2. Банк отклонил платёж: склад компенсирован.
+laptop_before = stock_of("laptop")
+declined = order("CI Declined", [{"product_id": "laptop", "quantity": 1}])
+assert declined["status"] == "REJECTED" and declined["reason"] == "payment_declined", declined
+assert declined["total_rub"] == 78000
+steps = [(s["step"], s["kind"], s["status"]) for s in declined["steps"]]
+assert ("payment.authorize", "forward", "failed") in steps, steps
+assert ("inventory.release", "compensation", "ok") in steps, steps
+assert steps[-1] == ("saga.result", "result", "rejected"), steps
+assert stock_of("laptop") == laptop_before
+print("2. payment declined -> REJECTED, inventory released, stock restored")
+
+# 3. Доставка не приняла город: возврат платежа и резерва.
+monitor_before = stock_of("monitor")
+cancelled = order("CI Shipping", [{"product_id": "monitor", "quantity": 1}], city="Магадан")
+assert cancelled["status"] == "CANCELLED" and cancelled["reason"] == "unsupported_destination", cancelled
+steps = [(s["step"], s["kind"], s["status"]) for s in cancelled["steps"]]
+assert ("shipping.create", "forward", "failed") in steps, steps
+assert ("payment.refund", "compensation", "ok") in steps, steps
+assert ("inventory.release", "compensation", "ok") in steps, steps
+assert steps[-1] == ("saga.result", "result", "cancelled"), steps
+assert stock_of("monitor") == monitor_before
+print("3. shipping rejected -> CANCELLED, payment refunded, inventory released")
+
+# 4. Недостаточно товара: сага останавливается на первом шаге.
+mouse_before = stock_of("mouse")
+shortage = order("CI Shortage", [{"product_id": "mouse", "quantity": 100}])
+assert shortage["status"] == "REJECTED" and shortage["reason"] == "insufficient_stock", shortage
+steps = [(s["step"], s["kind"], s["status"]) for s in shortage["steps"]]
+assert ("inventory.reserve", "forward", "failed") in steps, steps
+assert not any(s[1] == "compensation" for s in steps), steps
+assert stock_of("mouse") == mouse_before
+print("4. insufficient stock -> REJECTED at step 1, no side effects")
+
+# 5. Валидация и 404.
+call("POST", "/api/orders", {"customer_name": "CI"}, expect=422)
+call("GET", "/api/orders/ord_does_not_exist", expect=404)
+unknown = order("CI Unknown", [{"product_id": "teapot", "quantity": 1}])
+assert unknown["status"] == "REJECTED" and unknown["reason"] == "product_not_found", unknown
+print("5. validation 422, unknown order 404, unknown product rejected")
+
+# 6. Повторный GET после перезапуска orders сохраняет данные.
+open("/tmp/ci-success-order-id", "w").write(ok["order_id"])
+PY
+
+ORDER_ID=$(cat /tmp/ci-success-order-id)
+echo "Restarting only the orders service..."
+docker compose restart orders
+for i in $(seq 1 30); do
+  if curl -fsS "$BASE/health" > /dev/null; then
+    break
+  fi
+  sleep 1
+done
+curl -fsS "$BASE/api/orders/$ORDER_ID" | grep -q '"status":"COMPLETED"'
+curl -fsS "$BASE/api/orders/$ORDER_ID" | grep -q '"total_rub":12900'
+echo "Order $ORDER_ID survived docker compose restart orders"
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+{"status":"ok","service":"orders"}
+UI, Swagger and products proxy are available
+1. success saga -> COMPLETED, total 12900, stock decremented
+2. payment declined -> REJECTED, inventory released, stock restored
+3. shipping rejected -> CANCELLED, payment refunded, inventory released
+4. insufficient stock -> REJECTED at step 1, no side effects
+5. validation 422, unknown order 404, unknown product rejected
+Restarting only the orders service...
+ Container prog5-saga-orchestration-orders-1 Restarting 
+ Container prog5-saga-orchestration-orders-1 Started 
+curl: (56) Recv failure: Connection reset by peer
+Order ord_6a4c3592a37e survived docker compose restart orders
+##[group]Run docker compose down -v
+docker compose down -v
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+ Container prog5-saga-orchestration-orders-1 Stopping 
+ Container prog5-saga-orchestration-orders-1 Stopped 
+ Container prog5-saga-orchestration-orders-1 Removing 
+ Container prog5-saga-orchestration-orders-1 Removed 
+ Container prog5-saga-orchestration-inventory-1 Stopping 
+ Container prog5-saga-orchestration-payments-1 Stopping 
+ Container prog5-saga-orchestration-shipping-1 Stopping 
+ Container prog5-saga-orchestration-shipping-1 Stopped 
+ Container prog5-saga-orchestration-shipping-1 Removing 
+ Container prog5-saga-orchestration-inventory-1 Stopped 
+ Container prog5-saga-orchestration-inventory-1 Removing 
+ Container prog5-saga-orchestration-shipping-1 Removed 
+ Container prog5-saga-orchestration-payments-1 Stopped 
+ Container prog5-saga-orchestration-payments-1 Removing 
+ Container prog5-saga-orchestration-inventory-1 Removed 
+ Container prog5-saga-orchestration-payments-1 Removed 
+ Volume prog5-saga-orchestration_inventory-data Removing 
+ Volume prog5-saga-orchestration_payments-data Removing 
+ Network prog5-saga-orchestration_default Removing 
+ Volume prog5-saga-orchestration_orders-data Removing 
+ Volume prog5-saga-orchestration_shipping-data Removing 
+ Volume prog5-saga-orchestration_inventory-data Removed 
+ Volume prog5-saga-orchestration_payments-data Removed 
+ Volume prog5-saga-orchestration_orders-data Removed 
+ Volume prog5-saga-orchestration_shipping-data Removed 
+ Network prog5-saga-orchestration_default Removed 
+Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/2f6d698f-8625-4429-a75a-67d2c8e7c2c7' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+includeif.gitdir:/home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration/.git.path
+includeif.gitdir:/home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration/.git/worktrees/*.path
+includeif.gitdir:/github/workspace/.git.path
+includeif.gitdir:/github/workspace/.git/worktrees/*.path
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration/.git.path
+/home/runner/work/_temp/git-credentials-25113a83-93ef-455f-8334-fa23d4e1fca0.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-25113a83\-93ef\-455f\-8334\-fa23d4e1fca0\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration/.git/worktrees/*.path
+/home/runner/work/_temp/git-credentials-25113a83-93ef-455f-8334-fa23d4e1fca0.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/prog5-saga-orchestration/prog5-saga-orchestration/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-25113a83\-93ef\-455f\-8334\-fa23d4e1fca0\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+/github/runner_temp/git-credentials-25113a83-93ef-455f-8334-fa23d4e1fca0.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-25113a83\-93ef\-455f\-8334\-fa23d4e1fca0\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+/github/runner_temp/git-credentials-25113a83-93ef-455f-8334-fa23d4e1fca0.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-25113a83\-93ef\-455f\-8334\-fa23d4e1fca0\.config
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Removing credentials config '/home/runner/work/_temp/git-credentials-25113a83-93ef-455f-8334-fa23d4e1fca0.config'
+Cleaning up orphan processes
